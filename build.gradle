@@ -1,6 +1,19 @@
 plugins {
 	// Apply the plugin. You can find the latest version at https://projects.neoforged.net/neoforged/ModDevGradle
-	id 'net.neoforged.moddev' version '1.0.11'
+	id 'net.neoforged.moddev' version '2.0.107'
+	id 'idea'
+	id 'java-library'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+	distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+	archivesName = mod_id
 }
 
 dependencies {
@@ -10,7 +23,7 @@ dependencies {
 }
 
 neoForge {
-	version = "21.1.203"
+	version = project.neo_version
 
 	// Validate AT files and raise errors when they have invalid targets
 	// This option is false by default, but turning it on is recommended
@@ -21,6 +34,21 @@ neoForge {
 			client()
 		}
 	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+	}
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+idea {
+	module {
+		downloadSources = true
+		downloadJavadoc = true
+	}
+}
